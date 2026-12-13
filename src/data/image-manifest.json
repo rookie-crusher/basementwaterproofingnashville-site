@@ -373,6 +373,54 @@
       }
     ]
   },
+  "site-nashville-aerial": {
+    "width": 2400,
+    "height": 1348,
+    "webp": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/site-nashville-aerial-480.webp"
+      },
+      {
+        "w": 768,
+        "h": 431,
+        "src": "/images/site-nashville-aerial-768.webp"
+      },
+      {
+        "w": 1200,
+        "h": 674,
+        "src": "/images/site-nashville-aerial-1200.webp"
+      },
+      {
+        "w": 1600,
+        "h": 899,
+        "src": "/images/site-nashville-aerial-1600.webp"
+      }
+    ],
+    "avif": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/site-nashville-aerial-480.avif"
+      },
+      {
+        "w": 768,
+        "h": 431,
+        "src": "/images/site-nashville-aerial-768.avif"
+      },
+      {
+        "w": 1200,
+        "h": 674,
+        "src": "/images/site-nashville-aerial-1200.avif"
+      },
+      {
+        "w": 1600,
+        "h": 899,
+        "src": "/images/site-nashville-aerial-1600.avif"
+      }
+    ]
+  },
   "site-nashville-skyline": {
     "width": 1600,
     "height": 1067,

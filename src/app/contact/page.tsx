@@ -11,7 +11,7 @@ import { TrustBadges } from '@/components/TrustBadges';
 
 export const metadata: Metadata = buildMetadata({
   path: '/contact/',
-  title: `Contact | Basement Waterproofing Nashville`,
+  title: `Contact Basement Waterproofing Nashville | ${site.phone.display}`,
   description: `Call ${site.phone.display} for a free basement or crawl space diagnosis in Nashville and Middle Tennessee. ${site.emergencyNote}.`,
 });
 
@@ -30,7 +30,7 @@ export default function ContactPage() {
         <Breadcrumbs trail={trail} />
         <h1 className="mt-6 text-4xl sm:text-5xl">Contact</h1>
         <p className="mt-5 max-w-prose text-lg leading-relaxed text-grade-800">
-          Water coming in right now? Call — that is faster than any form.
+          Water coming in right now? Call us. It is faster than the form.
         </p>
 
         <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-16">

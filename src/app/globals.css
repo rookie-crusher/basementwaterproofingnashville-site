@@ -1,18 +1,11 @@
 @import 'tailwindcss';
 
 /*
-  DESIGN TOKENS — "grade line"
-  ---------------------------------------------------------------------------
-  The organising idea: this site is about the boundary between above-grade and
-  below-grade. That boundary is the layout's structural device. Above-grade
-  surfaces are limestone (the rock Nashville sits on: bone, faintly cool, not
-  cream). Below-grade surfaces are wet stone. The accent is groundwater teal.
-  The call-to-action uses modern hi-vis — the actual colour of the vests on a
-  Middle Tennessee excavation — which reads as urgent without the safety-orange
-  cliché every waterproofing site already uses.
-
-  Colour is used to encode depth. Do not use grade-950 as a decorative dark;
-  use it where the content is literally about what is below the ground.
+  DESIGN TOKENS
+  Navy primary, sky-blue accent, white and pale-blue surfaces. Inter for
+  headings and buttons, Roboto for body copy. Call buttons are navy pills on
+  light backgrounds and white pills on dark ones, so the phone number is the
+  highest-contrast element in every section.
 */
 
 @theme {
@@ -52,18 +45,26 @@
   /* Diagnostic red — unchanged */
   --color-alert-600: #b3261e;
 
-  /* Archivo: dense grotesque for headings, nav and buttons.
-     Figtree: humanist body face. DM Mono for eyebrows and data. */
-  --font-display: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Figtree Variable', 'Figtree', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
+  /* Primary (call buttons) and the near-black used for the call bars */
+  --color-primary: #0c2840;
+  --color-primary-hover: #071a2b;
+  --color-ink: #0d0d0d;
 
-  --radius-card: 2px;
+  /* Inter: headings, nav, buttons and small labels. Roboto: body copy.
+     --font-mono is kept as a token name for labels and captions, but it is
+     set in Inter now rather than a monospace face. */
+  --font-display: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 0.75rem;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* The header is sticky: keep in-page anchors from landing under it */
+    scroll-padding-top: 8rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -90,15 +91,14 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Display face: tight, structural, set in small caps-ish tracking */
   h1,
   h2,
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.012em;
-    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
     text-wrap: balance;
   }
 
@@ -139,13 +139,30 @@
     color: var(--color-grade-600);
   }
 
-  /* Eyebrow label — mono, wide tracking, reads like a drawing callout */
+  /* Section label: short accent bar, then a small uppercase line */
   .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.18em;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-water-700);
+  }
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 3px;
+    border-radius: 9999px;
+    background: var(--color-water-500);
+    flex-shrink: 0;
+  }
+  .text-center .eyebrow,
+  .eyebrow.justify-center {
+    justify-content: center;
   }
   .below-grade .eyebrow {
     color: var(--color-water-300);
@@ -162,30 +179,42 @@
     color: var(--color-limestone-50);
   }
 
-  /* Primary CTA — sky blue, white text, large tap target */
+  /* Primary CTA: navy pill, white text, large tap target.
+     On dark sections (.below-grade, .on-dark) it flips to a white pill. */
   .cta-primary {
     white-space: nowrap;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.6rem;
     min-height: 3.25rem;
-    padding: 0 1.5rem;
-    background: var(--color-hivis-500);
+    padding: 0 1.75rem;
+    background: var(--color-primary);
     color: #ffffff;
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 600;
     font-size: 1.0625rem;
-    letter-spacing: -0.01em;
-    border-radius: var(--radius-card);
-    border-bottom: 3px solid var(--color-hivis-600);
-    transition: background 150ms ease, transform 150ms ease;
+    letter-spacing: 0.01em;
+    border-radius: 9999px;
+    box-shadow: 0 6px 18px -6px rgb(12 40 64 / 0.45);
+    transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease;
   }
   .cta-primary:hover {
-    background: var(--color-hivis-600);
+    background: var(--color-primary-hover);
+    box-shadow: 0 8px 22px -6px rgb(12 40 64 / 0.55);
   }
   .cta-primary:active {
     transform: translateY(1px);
+  }
+  .below-grade .cta-primary,
+  .on-dark .cta-primary {
+    background: #ffffff;
+    color: var(--color-primary);
+    box-shadow: 0 6px 18px -6px rgb(0 0 0 / 0.5);
+  }
+  .below-grade .cta-primary:hover,
+  .on-dark .cta-primary:hover {
+    background: var(--color-limestone-200);
   }
 
   .cta-secondary {
@@ -200,19 +229,30 @@
     color: var(--color-grade-900);
     font-family: var(--font-display);
     font-weight: 600;
-    border-radius: var(--radius-card);
+    border-radius: 9999px;
     transition: background 150ms ease;
   }
   .cta-secondary:hover {
     background: var(--color-limestone-200);
   }
-  .below-grade .cta-secondary {
+  .below-grade .cta-secondary,
+  .on-dark .cta-secondary {
     white-space: nowrap;
-    border-color: var(--color-grade-400);
-    color: var(--color-limestone-100);
+    border-color: rgb(255 255 255 / 0.55);
+    color: #ffffff;
   }
-  .below-grade .cta-secondary:hover {
-    background: var(--color-grade-800);
+  .below-grade .cta-secondary:hover,
+  .on-dark .cta-secondary:hover {
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  /* Rounded card surface */
+  .card {
+    border: 1px solid var(--color-limestone-300);
+    border-radius: 1rem;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+    overflow: hidden;
   }
 
   /* Data table look for spec-style lists */

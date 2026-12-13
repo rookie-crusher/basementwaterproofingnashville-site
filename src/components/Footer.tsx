@@ -8,7 +8,7 @@ export function Footer() {
   const addr = site.address.hideAddress ? null : formattedAddress();
 
   return (
-    <footer className="below-grade border-t border-grade-800 pb-24 md:pb-0">
+    <footer className="below-grade border-t border-grade-800 pb-20 sm:pb-0">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="grid gap-10 md:grid-cols-4">
           {/* NAP block — must match Google Business Profile exactly */}
@@ -26,10 +26,14 @@ export function Footer() {
                   Mobile service — no walk-in location
                 </span>
               )}
-              <a href={telHref} className="mt-2 block font-mono text-base text-hivis-500">
-                {site.phone.display}
+              <a
+                href={telHref}
+                className="cta-primary mt-4 !min-h-[2.75rem] !px-5 !text-base"
+                data-conversion="call-footer"
+              >
+                Call us at {site.phone.display}
               </a>
-              <a href={`mailto:${site.email}`} className="block break-all text-sm underline">
+              <a href={`mailto:${site.email}`} className="mt-3 block break-all text-sm underline">
                 {site.email}
               </a>
             </address>
@@ -78,8 +82,8 @@ export function Footer() {
                   About {site.brand}
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-grade-400">
-                  We diagnose where water enters a Middle Tennessee house before quoting a system
-                  to stop it, and put the scope in writing first. {site.emergencyNote}.
+                  Basement waterproofing, leak repair and crawl space work across Middle
+                  Tennessee. Free on-site inspection. {site.emergencyNote}.
                 </p>
                 <ul className="mt-4 space-y-1.5">
                   {[
@@ -104,11 +108,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 gradeline" data-depth="Grade" style={{ background: 'var(--color-grade-950)' }} />
+        <div className="mt-12 h-px bg-grade-800" />
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 spec text-xs text-grade-400">
           <p>
-            &copy; {new Date().getFullYear()} {site.legalName}
+            &copy; {Math.max(new Date().getFullYear(), 2027)} {site.legalName}
             {site.credentials.tnLicense && <> &middot; TN License #{site.credentials.tnLicense}</>}
           </p>
           <nav aria-label="Footer" className="flex gap-5">

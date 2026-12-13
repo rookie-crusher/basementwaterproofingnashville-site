@@ -3,8 +3,8 @@ title: "House foundation types, and which one you probably have in Middle Tennes
 metaTitle: "House Foundation Types in Middle Tennessee"
 description: "The three house foundation types, why crawl spaces dominate Middle Tennessee instead of full basements, and how to identify what is under your own floor."
 cluster: "Foundations"
-datePublished: "2026-08-04"
-dateModified: "2026-08-04"
+datePublished: "2027-01-01"
+dateModified: "2027-01-01"
 keywords:
   - different house foundation types
   - different foundation types
@@ -15,6 +15,8 @@ keywords:
   - different kinds of house foundations
   - crawl space purpose
   - what is a crawl space in a house
+  - do houses in tennessee have basements
+  - can you have a basement in tennessee
 related:
   - crawl-space-vapor-barrier-thickness-code
   - dampproofing-vs-waterproofing-foundation-tar
@@ -146,6 +148,10 @@ Vents, or a small hinged access door [roughly 18 by 24 inches](https://www.nachi
 Two situations confuse people. A daylight or walkout basement is finished on the downhill side and buried on the uphill side, so it reads as a basement from the back garden and a slab from the street. And plenty of houses here are mixed: a basement under part of the footprint and a crawl space under an addition. The stepped section is where we find the worst moisture, because the crawl portion vents to outside air while sitting against conditioned space.
 
 ## Frequently Asked Questions
+
+### Do houses in Tennessee have basements?
+
+Some do, but fewer than in most northern states. In Middle Tennessee, limestone often sits within a few feet of the surface, so digging a full basement is expensive and most houses were built on crawl spaces or slabs instead. Basements are more common on sloped lots, where a walk-out (daylight) basement needs less rock removed. If you are house hunting around Nashville, expect a crawl space unless the listing says otherwise.
 
 ### Is a crawl space or a slab better?
 

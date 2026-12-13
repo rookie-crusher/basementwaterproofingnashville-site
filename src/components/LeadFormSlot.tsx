@@ -1,5 +1,5 @@
 import { leadForm, requestedFields } from '@/data/lead-form';
-import { site } from '@/data/site';
+import { site, telHref } from '@/data/site';
 import { CallButton } from './CallButton';
 
 /**
@@ -18,15 +18,15 @@ export function LeadFormSlot({ heading, sub }: { heading?: string; sub?: string 
     <section
       id="request-inspection"
       aria-labelledby="request-inspection-heading"
-      className="scroll-mt-24 border border-limestone-300 bg-limestone-50 p-5 sm:p-6"
+      className="scroll-mt-32 rounded-[22px] border border-limestone-300 bg-white p-5 shadow-sm sm:p-6"
     >
-      <p className="eyebrow">Free on-site diagnosis</p>
+      <p className="eyebrow">Free on-site inspection</p>
       <h2 id="request-inspection-heading" className="mt-2 font-display text-2xl font-bold">
-        {heading ?? 'Find out where the water is getting in'}
+        {heading ?? 'Get a free inspection'}
       </h2>
       <p className="mt-2 text-[0.9375rem] leading-relaxed text-grade-800">
         {sub ??
-          'We diagnose the water path before quoting. No obligation, and no quote over the phone for work we have not looked at.'}
+          'Tell us what you are seeing and we will set up a time. No obligation.'}
       </p>
 
       <div className="mt-5">
@@ -34,8 +34,12 @@ export function LeadFormSlot({ heading, sub }: { heading?: string; sub?: string 
       </div>
 
       <div className="mt-5 border-t border-limestone-200 pt-4">
-        <p className="spec text-xs text-grade-600">
-          Prefer to talk to someone? Call {site.phone.display} — {site.emergencyNote.toLowerCase()}.
+        <p className="text-sm text-grade-800">
+          Prefer to talk?{' '}
+          <a href={telHref} className="font-display font-bold text-primary underline decoration-water-500 underline-offset-4" data-conversion="call-form">
+            Call us at {site.phone.display}
+          </a>
+          <span className="block text-xs text-grade-600">{site.emergencyNote}</span>
         </p>
       </div>
     </section>
@@ -69,7 +73,7 @@ function FormBody() {
   // anyway, and a visitor should never learn that a slot is empty.
   return (
     <div>
-      <div className="border border-limestone-300 bg-water-100/40 p-5">
+      <div className="rounded-xl border border-limestone-300 bg-water-100/40 p-5">
         <p className="text-sm leading-relaxed text-grade-800">
           Tell us what you are seeing and where, and we will book the on-site diagnosis. Have this
           ready and the call takes two minutes:
@@ -81,7 +85,7 @@ function FormBody() {
         </ul>
       </div>
       <div className="mt-4">
-        <CallButton className="w-full" label={`Call now — ${site.phone.display}`} />
+        <CallButton className="w-full" label={`Call us at ${site.phone.display}`} />
       </div>
     </div>
   );

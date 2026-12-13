@@ -3,8 +3,8 @@ title: "Crawl space vapor barrier thickness: what the code requires, and what ac
 metaTitle: "Crawl Space Vapor Barrier Thickness and Code"
 description: "The code minimum for a crawl space vapor barrier is 6 mil, but under a concrete slab it is 10 mil. Here is why, and what thickness survives real use."
 cluster: "Moisture control"
-datePublished: "2026-08-04"
-dateModified: "2026-08-04"
+datePublished: "2027-01-01"
+dateModified: "2027-01-01"
 keywords:
   - moisture barrier thickness
   - vapor barrier for basement wall

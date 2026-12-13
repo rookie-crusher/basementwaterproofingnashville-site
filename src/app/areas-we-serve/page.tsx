@@ -14,8 +14,8 @@ import { pageImages } from '@/data/site-images';
 
 export const metadata: Metadata = buildMetadata({
   path: '/areas-we-serve/',
-  title: `Areas we serve | Basement Waterproofing Nashville`,
-  description: `Basement waterproofing across Nashville, Brentwood, Franklin and Hendersonville, plus the wider Middle Tennessee metro. Call ${site.phone.display}.`,
+  title: `Service Areas: Nashville, Brentwood, Franklin & Hendersonville | Basement Waterproofing`,
+  description: `Basement waterproofing in Nashville, Green Hills, Belle Meade, Donelson, Brentwood, Franklin and Hendersonville. Free inspection. Call ${site.phone.display}.`,
 });
 
 const trail = [
@@ -34,8 +34,8 @@ export default function AreasPage() {
         <h1 className="mt-6 text-4xl sm:text-5xl">Areas we serve</h1>
         <p className="mt-5 max-w-prose text-lg leading-relaxed text-grade-800">
           We cover {site.serviceAreaLabel} within roughly {site.serviceRadiusMiles} miles of
-          Nashville. The ground conditions vary enough across that radius that each market gets its
-          own page rather than a shared template.
+          Nashville, including Downtown, Green Hills, Belle Meade, Forest Hills, Oak Hill, Berry Hill
+          and Donelson. Call {site.phone.display} if you are not sure we cover your street.
         </p>
 
         <figure className="mt-9">

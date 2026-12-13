@@ -22,7 +22,7 @@ export function CallButton({
       aria-label={`Call ${site.brand} at ${site.phone.display}`}
     >
       <PhoneIcon />
-      <span>{label ?? `Call ${site.phone.display}`}</span>
+      <span>{label ?? `Call us at ${site.phone.display}`}</span>
     </a>
   );
 }

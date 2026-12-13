@@ -75,7 +75,7 @@ export const leadForm: LeadFormConfig = {
     '&funnel=4&category=&step=1' +
     `&buttons=${LEADSMART.buttons}`,
   height: 545,
-  mobileHeight: 700,
+  mobileHeight: 600,
   title: 'Request a free basement waterproofing inspection',
 };
 

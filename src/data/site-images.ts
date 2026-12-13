@@ -118,6 +118,11 @@ export const pageImages = {
     alt: 'Inspector in a high-visibility vest kneeling in a doorway making notes on a clipboard',
     caption: 'The free visit ends with a written scope, whether or not you hire us.',
   },
+  nashvilleAerial: {
+    name: 'site-nashville-aerial',
+    alt: 'Aerial view of downtown Nashville with Bridgestone Arena and the AT&T Building',
+    caption: 'We work across Downtown and every Nashville neighborhood around it.',
+  },
   nashvilleSkyline: {
     name: 'site-nashville-skyline',
     alt: 'Downtown Nashville skyline and the pedestrian bridge reflected in the Cumberland River',

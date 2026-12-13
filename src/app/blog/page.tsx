@@ -34,9 +34,8 @@ export default function BlogIndex() {
           <Breadcrumbs trail={trail} />
           <h1 className="mt-6 text-4xl sm:text-5xl">Guides</h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-grade-800">
-            What we find under houses in Middle Tennessee, what the code actually requires, and
-            how to tell a drainage problem from a structural one. Written for homeowners, with the
-            numbers and the sources.
+            Plain answers about basements, crawl spaces and foundations in Middle Tennessee, with
+            sources.
           </p>
           <p className="mt-4 spec text-xs text-grade-600">
             {articles.length} {articles.length === 1 ? 'guide' : 'guides'} across {groups.length}{' '}
@@ -99,10 +98,9 @@ export default function BlogIndex() {
 
       <section className="below-grade">
         <div className="mx-auto max-w-3xl px-4 py-14 text-center sm:px-6">
-          <h2 className="text-3xl">Reading about it is not a diagnosis</h2>
+          <h2 className="text-3xl">Have water coming in? Call us.</h2>
           <p className="mx-auto mt-4 max-w-xl text-[0.9375rem] leading-relaxed text-limestone-200">
-            If you have water coming in, an on-site inspection tells you which of these situations
-            you actually have. It is free, and it comes with a written scope.
+            A free on-site inspection tells you what is going on and what it will cost to fix.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <CallButton />

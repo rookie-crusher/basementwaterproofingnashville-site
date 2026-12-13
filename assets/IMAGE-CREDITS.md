@@ -25,6 +25,12 @@ same filename, re-run `npm run images`, and tighten the caption in
 
 Retrieved 2026-08-09 from Pexels.
 
+### Site imagery added 2026-12-14
+
+| File | Source |
+|---|---|
+| `site-nashville-aerial.jpg` | https://www.pexels.com/photo/bird-s-eye-view-of-city-during-daytime-2833713/ (Pexels License, free to use) |
+
 ### Basement waterproofing
 
 | File | Source |

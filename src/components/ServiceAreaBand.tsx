@@ -26,15 +26,13 @@ export function ServiceAreaBand() {
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
           <div>
-            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-water-700">
-              Proudly serving
-            </p>
-            <h2 id="area-heading" className="mt-2 text-3xl uppercase tracking-tight sm:text-4xl">
+            <p className="eyebrow">Proudly serving</p>
+            <h2 id="area-heading" className="mt-3 text-3xl sm:text-4xl">
               {site.serviceAreaLabel}
             </h2>
             <p className="mt-4 max-w-xl text-[0.9375rem] leading-relaxed text-grade-800">
-              Within roughly {site.serviceRadiusMiles} miles of Nashville. Towns with their own page
-              have local ground conditions written up; the rest we cover by phone.
+              Anywhere within about {site.serviceRadiusMiles} miles of Nashville. Not sure if we
+              cover your street? Call {site.phone.display}.
             </p>
 
             <ul className="mt-6 flex flex-wrap gap-x-3 gap-y-2">
@@ -55,7 +53,7 @@ export function ServiceAreaBand() {
               ))}
             </ul>
 
-            <p className="mt-6 max-w-2xl spec text-xs leading-relaxed text-grade-800">
+            <p className="mt-6 max-w-2xl text-sm leading-relaxed text-grade-800">
               {neighborhoods.join(' · ')}
             </p>
           </div>

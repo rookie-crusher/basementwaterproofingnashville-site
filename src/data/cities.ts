@@ -64,8 +64,13 @@ export const cities: City[] = [
     driveTime: 'Same-day service across Davidson County',
     status: 'published',
     neighborhoods: [
+      'Downtown Nashville',
       'East Nashville',
       'Donelson',
+      'Belle Meade',
+      'Forest Hills',
+      'Oak Hill',
+      'Berry Hill',
       'Bellevue',
       'Sylvan Park',
       'Green Hills',
@@ -218,6 +223,10 @@ export const cities: City[] = [
       {
         q: 'Does living near the Harpeth River change what I need?',
         a: 'Yes. Alluvial soil near the Harpeth holds a genuine seasonal water table, so you can have a slow, sustained wetness that has nothing to do with a particular storm. That is the condition where interior perimeter drainage and a properly sized sump pump earn their cost, because there is continuous water to manage rather than a storm pulse to intercept. It is also the condition where a battery or water-powered backup pump stops being optional — the pump matters most during the storms most likely to take your power out.',
+      },
+      {
+        q: 'Can you repair a leaking basement wall crack in my Franklin home?',
+        a: 'Usually, yes. Thin vertical cracks in a poured wall that let water in during storms can be sealed from the inside, and on a newer Cool Springs or Westhaven house the crack is often paired with settled backfill outside, so we fix the grading at the same time. Horizontal cracks, stair-step cracks in block, or a wall that is bowing inward are different: those are signs of soil pressure and need a structural assessment before anyone seals them. On a historic downtown wall we avoid hard sealants altogether, because they trap moisture in soft brick and rubble.',
       },
       {
         q: 'Do I need a permit for basement waterproofing in Franklin?',

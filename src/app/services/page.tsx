@@ -14,8 +14,8 @@ import { workImagesFor } from '@/data/site-images';
 
 export const metadata: Metadata = buildMetadata({
   path: '/services/',
-  title: `Services | Basement Waterproofing Nashville`,
-  description: `Basement waterproofing and crawl space encapsulation across Middle Tennessee. What each service involves, what it costs to diagnose, and how long it takes. Call ${site.phone.display}.`,
+  title: `Basement Waterproofing & Crawl Space Services in Nashville TN`,
+  description: `Basement waterproofing, basement leak repair and crawl space encapsulation in Nashville and Middle Tennessee. Free on-site inspection. Call ${site.phone.display}.`,
 });
 
 const trail = [
@@ -29,10 +29,10 @@ export default function ServicesPage() {
       <JsonLd data={breadcrumbSchema(trail)} />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <Breadcrumbs trail={trail} />
-        <h1 className="mt-6 text-4xl sm:text-5xl">Services</h1>
+        <h1 className="mt-6 text-4xl sm:text-5xl">Basement Waterproofing Services in Nashville</h1>
         <p className="mt-5 max-w-prose text-lg leading-relaxed text-grade-800">
-          Two things go wrong below grade in Middle Tennessee, and they are not the same problem.
-          Every job starts with establishing which one you have.
+          Most calls we get are one of two problems: water coming into a basement, or moisture in a
+          crawl space. The free inspection tells you which one you have and what it will cost.
         </p>
 
         <div className="mt-12 space-y-16">

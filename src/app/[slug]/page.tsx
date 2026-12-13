@@ -25,6 +25,7 @@ import { Faq } from '@/components/Faq';
 import { Reviews } from '@/components/Reviews';
 import { SmartImage } from '@/components/SmartImage';
 import { FoundationSection } from '@/components/FoundationSection';
+import { NashvilleNeighborhoods } from '@/components/NashvilleNeighborhoods';
 
 /**
  * THE pSEO TEMPLATE
@@ -120,7 +121,7 @@ export default async function PseoPage({
               <div className="mt-7 flex flex-wrap gap-3">
                 <CallButton />
                 <a href="#request-inspection" className="cta-secondary">
-                  Get a free diagnosis
+                  Request a free inspection
                 </a>
               </div>
 
@@ -132,7 +133,7 @@ export default async function PseoPage({
             <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-6">
               <LeadFormSlot
                 heading={`Book a ${city.name} inspection`}
-                sub={`We diagnose the water path on site before quoting. ${city.driveTime}.`}
+                sub={`Free on-site inspection and written quote. ${city.driveTime}.`}
               />
             </div>
 
@@ -142,7 +143,7 @@ export default async function PseoPage({
                 form in DOM order. */}
             <figure className="lg:col-start-1 lg:row-start-2">
               <FoundationSection className="w-full" />
-              <figcaption className="mt-3 max-w-3xl spec text-xs leading-relaxed text-grade-600">
+              <figcaption className="mt-3 max-w-3xl text-sm leading-relaxed text-grade-600">
                 How water reaches foundations in {city.county}: rain saturates thin topsoil, meets
                 shallow limestone it cannot pass through, and travels sideways until it finds the
                 joint between your wall and footing.
@@ -156,10 +157,10 @@ export default async function PseoPage({
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <p className="eyebrow">What you are seeing</p>
         <h2 className="mt-2 text-3xl">Signs that bring {city.name} homeowners to us</h2>
-        <ul className="mt-7 grid gap-px bg-limestone-300 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {service.symptoms.map((s) => (
-            <li key={s} className="flex gap-3 bg-limestone-100 p-4">
-              <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 bg-water-500" />
+            <li key={s} className="card flex gap-3 p-4">
+              <span aria-hidden="true" className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-water-500" />
               <span className="text-[0.9375rem] leading-relaxed">{s}</span>
             </li>
           ))}
@@ -231,12 +232,12 @@ export default async function PseoPage({
           {service.timeline}
         </p>
 
-        <ol className="mt-9 space-y-px bg-limestone-300">
+        <ol className="mt-9 space-y-3">
           {service.process.map((step, i) => (
-            <li key={step.title} className="bg-limestone-100 p-5 sm:p-6">
+            <li key={step.title} className="card p-5 sm:p-6">
               <div className="flex gap-5">
-                <span className="shrink-0 font-mono text-sm text-water-700">
-                  {String(i + 1).padStart(2, '0')}
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary font-display text-sm font-bold text-white">
+                  {i + 1}
                 </span>
                 <div>
                   <h3 className="font-display text-lg font-bold">{step.title}</h3>
@@ -261,7 +262,7 @@ export default async function PseoPage({
             <p>{city.local.codes}</p>
           </div>
 
-          <dl className="mt-8 max-w-3xl border border-limestone-300 bg-limestone-100 p-5 spec">
+          <dl className="mt-8 max-w-3xl rounded-2xl border border-limestone-300 bg-white p-5 text-sm">
             <div className="flex flex-wrap gap-x-2">
               <dt className="text-grade-600">Authority</dt>
               <dd className="font-semibold text-grade-900">{city.local.authority.name}</dd>
@@ -283,10 +284,9 @@ export default async function PseoPage({
             )}
           </dl>
 
-          <p className="mt-4 max-w-3xl spec text-xs leading-relaxed text-grade-600">
-            Code and permitting requirements change. Verify anything on this page against the
-            authority above before relying on it — we confirm requirements for your address as
-            part of the inspection.
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-grade-600">
+            Code requirements change. We confirm what applies to your address during the
+            inspection.
           </p>
         </div>
       </section>
@@ -299,8 +299,7 @@ export default async function PseoPage({
             {service.shortName}, from the ground up
           </h2>
           <p className="mt-3 max-w-prose text-[0.9375rem] leading-relaxed text-grade-600">
-            Reference photographs of the assemblies and conditions described above, so you know
-            what is being quoted before anyone opens the ground.
+            The kind of work described above, from excavation to finished drainage.
           </p>
           <div className="mt-7 grid gap-6 sm:grid-cols-3">
             {workImages.map((img) => (
@@ -310,15 +309,21 @@ export default async function PseoPage({
                   alt={img.alt}
                   sizes="(min-width: 640px) 33vw, 100vw"
                   aspect="4 / 3"
-                  className="aspect-[4/3] w-full object-cover"
+                  className="aspect-[4/3] w-full rounded-2xl object-cover"
                 />
-                <figcaption className="mt-2.5 spec text-xs leading-relaxed text-grade-600">
+                <figcaption className="mt-2.5 text-sm leading-relaxed text-grade-600">
                   {img.caption}
                 </figcaption>
               </figure>
             ))}
           </div>
         </section>
+      )}
+
+      {city.slug === 'nashville' && service.slug === 'basement-waterproofing' && (
+        <NashvilleNeighborhoods
+          heading={`${service.name} in Nashville neighborhoods`}
+        />
       )}
 
       {/* ── REVIEWS: city + service relevant, real only ─────────────────── */}
@@ -374,13 +379,12 @@ export default async function PseoPage({
       {/* ── CLOSING CTA ─────────────────────────────────────────────────── */}
       <section className="below-grade">
         <div className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6">
-          <h2 className="text-3xl sm:text-4xl">Find out where the water is coming from</h2>
-          <p className="mx-auto mt-4 max-w-xl text-[0.9375rem] leading-relaxed text-limestone-200">
-            A free on-site diagnosis in {city.name} — we identify the water path and give you a
-            written scope. {site.emergencyNote}.
+          <h2 className="text-3xl sm:text-4xl">Call for a free inspection in {city.name}</h2>
+          <p className="mx-auto mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-limestone-200">
+            We find where the water is getting in and give you a written quote. {site.emergencyNote}.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <CallButton />
+            <CallButton className="!min-h-[3.75rem] !px-8 !text-lg" />
             <a href="#request-inspection" className="cta-secondary">
               Request an inspection
             </a>

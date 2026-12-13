@@ -4,115 +4,110 @@ import { site, telHref } from '@/data/site';
 
 const links = [
   { href: '/services/', label: 'Services' },
-  { href: '/areas-we-serve/', label: 'Areas' },
+  { href: '/areas-we-serve/', label: 'Service Areas' },
   { href: '/blog/', label: 'Guides' },
   { href: '/testimonials/', label: 'Reviews' },
   { href: '/contact/', label: 'Contact' },
 ];
 
+/**
+ * Sticky header. The phone number stays on screen while the page scrolls:
+ * in the black call bar and the header button on desktop, in the header
+ * button and the fixed bottom bar (StickyCta) on phones.
+ */
 export function Nav() {
   return (
-    <header>
-      {/*
-        Announcement bar. The number is the conversion goal, so it gets the
-        highest-contrast surface on the page and sits above everything else —
-        including the logo — rather than being tucked into the header row where
-        it competes with navigation for the same glance.
-      */}
-      <div className="bg-grade-950 text-limestone-50">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-0.5 px-4 py-2 text-center sm:px-6">
-          <p className="font-display text-[0.8125rem] font-semibold uppercase tracking-[0.1em] text-water-300">
-            Call now for a free on-site diagnosis
-          </p>
-          <a
-            href={telHref}
-            className="font-display text-base font-extrabold tracking-tight text-limestone-50 underline decoration-water-500 decoration-2 underline-offset-4 hover:text-water-300"
-            data-conversion="call-bar"
-            aria-label={`Call ${site.brand} at ${site.phone.display}`}
-          >
-            {site.phone.display}
-          </a>
-        </div>
-      </div>
-
-      <div className="border-b border-limestone-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3 sm:px-6">
-          <Link href="/" className="flex shrink-0 items-center gap-2.5 sm:gap-3.5">
-            {/*
-              The shield mark, paired with a typographic wordmark rather than
-              the wordmark baked into the supplied logo file. That file sets the
-              domain name over two awkwardly broken lines, which does not hold
-              up at nav size. Dimensions are explicit so the header never shifts
-              while the logo loads.
-            */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/brand/logo-mark.png"
-              alt=""
-              width={162}
-              height={132}
-              className="h-10 w-auto sm:h-12"
-              fetchPriority="high"
-            />
-            <span className="block">
-              <span className="block font-display text-[0.9375rem] font-extrabold uppercase leading-none tracking-[0.01em] text-grade-900 min-[420px]:text-[1.0625rem] sm:text-[1.125rem]">
-                Basement Waterproofing
-              </span>
-              <span className="mt-1 block spec text-[0.6875rem] uppercase tracking-[0.24em] text-water-700">
-                Nashville
-              </span>
-            </span>
-          </Link>
-
-          <nav aria-label="Main" className="ml-auto hidden items-center gap-7 lg:flex">
-            {links.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className="font-display text-[0.8125rem] font-bold uppercase tracking-[0.1em] text-grade-800 transition-colors hover:text-water-700"
-              >
-                {l.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="ml-auto flex items-center lg:ml-7">
-            {/* Phones get an icon-only target: the full number does not fit
-                beside the wordmark at 390px and used to wrap onto four lines.
-                The sticky footer bar carries the number on mobile. */}
+    <>
+      <header className="sticky top-0 z-40 font-display shadow-[0_1px_0_rgb(15_23_42/0.08)]">
+        {/* Call bar (tablet and up; phones get the fixed bottom bar instead) */}
+        <div className="hidden bg-ink text-white sm:block">
+          <div className="mx-auto flex max-w-6xl items-center justify-center gap-3 px-4 py-2 text-sm font-medium sm:px-6">
             <a
               href={telHref}
-              className="cta-primary !min-h-[2.75rem] !w-11 !px-0 sm:hidden"
+              className="inline-flex items-center gap-2 hover:underline"
+              data-conversion="call-bar"
               aria-label={`Call ${site.brand} at ${site.phone.display}`}
-              data-conversion="call-header"
             >
               <PhoneIcon />
+              <span>
+                Call us at <span className="font-bold">{site.phone.display}</span>
+              </span>
             </a>
-            <CallButton className="!min-h-[2.75rem] !px-4 !text-[0.9375rem] max-sm:hidden" />
+            <span aria-hidden="true" className="hidden h-4 w-px bg-white/30 md:block" />
+            <span className="hidden text-white/80 md:block">
+              Free on-site inspection &middot; 24/7 emergency response
+            </span>
           </div>
         </div>
 
-        {/* Secondary rail: the links that do not fit the main row on a laptop,
-            plus the operational promise. Scrolls rather than wraps on mobile. */}
-        <div className="border-t border-limestone-200 bg-limestone-100">
-          <div className="mx-auto flex max-w-6xl items-center gap-x-5 gap-y-1 overflow-x-auto px-4 py-2 sm:px-6">
-            <nav aria-label="Secondary" className="flex shrink-0 items-center gap-5 lg:hidden">
+        <div className="bg-white/95 backdrop-blur">
+          <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-2.5 sm:px-6 sm:py-3">
+            <Link href="/" className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/logo-mark.png"
+                alt=""
+                width={162}
+                height={132}
+                className="h-10 w-auto sm:h-12"
+                fetchPriority="high"
+              />
+              <span className="block leading-none">
+                <span className="block text-[0.9375rem] font-extrabold tracking-tight text-grade-900 min-[420px]:text-base sm:text-lg">
+                  Basement Waterproofing
+                </span>
+                <span className="mt-1 block text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-water-700">
+                  Nashville
+                </span>
+              </span>
+            </Link>
+
+            <nav aria-label="Main" className="ml-auto hidden items-center gap-1 lg:flex">
               {links.map((l) => (
                 <Link
                   key={l.href}
                   href={l.href}
-                  className="spec whitespace-nowrap text-[0.6875rem] uppercase tracking-[0.14em] text-grade-600 hover:text-water-700"
+                  className="rounded-full px-3 py-2 text-[0.9375rem] font-medium text-grade-900 transition-colors hover:bg-water-100 hover:text-primary"
                 >
                   {l.label}
                 </Link>
               ))}
             </nav>
-            <p className="spec ml-auto hidden whitespace-nowrap text-[0.6875rem] uppercase tracking-[0.14em] text-grade-600 lg:block lg:ml-0">
-              {site.emergencyNote} &middot; {site.serviceAreaLabel}
-            </p>
+
+            <div className="ml-auto flex items-center lg:ml-3">
+              {/* Phones: short pill that still reads as a call button */}
+              <a
+                href={telHref}
+                className="cta-primary !min-h-[2.75rem] !gap-1.5 !px-4 !text-[0.9375rem] sm:hidden"
+                aria-label={`Call ${site.brand} at ${site.phone.display}`}
+                data-conversion="call-header"
+              >
+                <PhoneIcon />
+                <span>Call now</span>
+              </a>
+              <CallButton
+                className="!min-h-[2.75rem] !px-5 !text-[0.9375rem] max-sm:hidden"
+                label={site.phone.display}
+              />
+            </div>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
+
+      {/* Section links on phones and tablets: scrolls sideways, not sticky */}
+      <nav aria-label="Secondary" className="border-b border-limestone-200 bg-limestone-100 lg:hidden">
+        <div className="mx-auto flex max-w-6xl items-center gap-1 overflow-x-auto px-3 py-1.5 sm:px-5">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className="whitespace-nowrap rounded-full px-3 py-1.5 font-display text-sm font-medium text-grade-800 hover:bg-white"
+            >
+              {l.label}
+            </Link>
+          ))}
+        </div>
+      </nav>
+    </>
   );
 }

@@ -46,7 +46,7 @@ export const services: Service[] = [
     shortName: 'Basement Waterproofing',
     status: 'published',
     blurb:
-      'Diagnose where water is actually entering, intercept it before it reaches the wall, and manage what gets through with drainage sized to the real load.',
+      'We find where water is getting into your basement, stop it at the source, and add drainage only where the house needs it.',
     symptoms: [
       'Water at the joint where the floor meets the wall after heavy rain',
       'White chalky efflorescence or dark staining low on block walls',
@@ -121,6 +121,10 @@ export const services: Service[] = [
         a: `Cost tracks the scope the site actually requires, and in ${city.name} the range is wide because the underlying conditions vary so much. A regrading-and-discharge correction is a fraction of the cost of interior perimeter drainage with a pump, and an exterior excavation on a sloped ${city.county} lot with limited equipment access sits higher again. We quote after inspection rather than over the phone, because quoting a full system to someone who needs a downspout extension is how this industry earned its reputation.`,
       },
       {
+        q: `Do you do basement leak repair in ${city.name}, or only full waterproofing systems?`,
+        a: `Both. A lot of ${city.name} leaks come from one spot: a wall crack, a pipe penetration, the joint where the wall meets the floor, or a downspout emptying beside the foundation. If a targeted repair will stop it, that is what we quote. We recommend a full drainage system only when the inspection shows the whole wall is taking water. We cover ${city.neighborhoods.slice(0, 4).join(', ')} and the rest of ${city.county}.`,
+      },
+      {
         q: `Do I need a permit to waterproof a basement in ${city.name}?`,
         a: `${city.local.codes.split('. ').slice(0, 2).join('. ')}. Confirm the specifics for your address with ${city.local.authority.name}${city.local.authority.phone ? ` at ${city.local.authority.phone}` : ''} — we handle permitting where the work requires it.`,
       },
@@ -141,7 +145,7 @@ export const services: Service[] = [
     shortName: 'Crawl Space Encapsulation',
     status: 'published',
     blurb:
-      'Seal the crawl space from ground moisture and outside air, control humidity mechanically, and stop the space from feeding damp air into the house above.',
+      'We seal the crawl space from ground moisture and outside air and keep the humidity down, so damp, musty air stops rising into your home.',
     symptoms: [
       'Musty smell in the rooms above, strongest in summer',
       'Standing water or mud on the crawl space floor',
