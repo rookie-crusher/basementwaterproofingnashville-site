@@ -3,8 +3,8 @@ title: "House foundation types, and which one you probably have in Middle Tennes
 metaTitle: "House Foundation Types in Middle Tennessee"
 description: "The three house foundation types, why crawl spaces dominate Middle Tennessee instead of full basements, and how to identify what is under your own floor."
 cluster: "Foundations"
-datePublished: "2027-01-01"
-dateModified: "2027-01-01"
+datePublished: "2026-08-04"
+dateModified: "2026-12-14"
 keywords:
   - different house foundation types
   - different foundation types

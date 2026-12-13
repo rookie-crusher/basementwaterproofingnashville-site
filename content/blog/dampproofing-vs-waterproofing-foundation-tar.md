@@ -3,8 +3,8 @@ title: "Tar on a foundation wall is damp proofing, not waterproofing"
 metaTitle: "Damp Proofing vs Waterproofing: The Tar Question"
 description: "The black tar on your foundation wall is damp proofing, which the code treats as a different job from waterproofing. Here is what separates them."
 cluster: "Waterproofing methods"
-datePublished: "2027-01-01"
-dateModified: "2027-01-01"
+datePublished: "2026-08-04"
+dateModified: "2026-08-04"
 keywords:
   - wall tar
   - tar for basement waterproofing

@@ -3,8 +3,8 @@ title: "Radon in Tennessee: why Middle Tennessee tests high, and what sealing a 
 metaTitle: "Radon in Tennessee: Why Levels Test High Here"
 description: "Tennessee reports 16 percent of homes above the EPA action level against 6 percent nationally. What drives it here, and how crawl space sealing fits in."
 cluster: "Air and soil gas"
-datePublished: "2027-01-01"
-dateModified: "2027-01-01"
+datePublished: "2026-08-04"
+dateModified: "2026-08-04"
 keywords:
   - radon gas in tennessee
   - radon testing tennessee
