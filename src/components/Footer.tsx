@@ -5,7 +5,7 @@ import { publishedServices } from '@/data/services';
 import { pseoPath } from '@/data/registry';
 
 export function Footer() {
-  const addr = formattedAddress();
+  const addr = site.address.hideAddress ? null : formattedAddress();
 
   return (
     <footer className="below-grade border-t border-grade-800 pb-24 md:pb-0">

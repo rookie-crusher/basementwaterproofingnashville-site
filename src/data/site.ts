@@ -28,12 +28,12 @@ export const site = {
   // suspended), but it stays hidden there and is omitted here, so nothing on
   // the site advertises a walk-in location that does not exist.
   address: {
-    streetAddress: '', // e.g. '1200 Gallatin Ave, Suite 4'
+    streetAddress: '2191 Nolensville Pk',
     locality: 'Nashville',
     region: 'TN',
     regionName: 'Tennessee',
-    postalCode: '', // e.g. '37206'
-    country: 'US',
+    postalCode: '37211',
+    country: 'USA',
     hideAddress: true,
   },
 
@@ -87,5 +87,5 @@ export function reviewLink(): string | null {
 export function formattedAddress(): string | null {
   const a = site.address;
   if (!a.streetAddress) return null;
-  return `${a.streetAddress}, ${a.locality}, ${a.region} ${a.postalCode}`;
+  return `${a.streetAddress}, ${a.locality}, ${a.region} ${a.postalCode}, ${a.country}`;
 }
